@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Khám Phá Số Thập Phân - Toán 6</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+
+        :root {
+            --primary: #4A90E2;
+            --primary-dark: #357ABD;
+            --secondary: #9B59B6;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --danger: #E74C3C;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-bg: #FFFFFF;
+            --text-main: #2C3E50;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+        }
+
+        .intro {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin: 0;
+        }
+
+        /* Thanh tiến trình */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 12px 5px;
+            background-color: #e0e0e0;
+            border-radius: 25px;
+            font-weight: 700;
+            color: #7f8c8d;
+            font-size: 0.95em;
+            transition: all 0.4s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-step.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .progress-step.completed {
+            background-color: var(--success);
+            color: white;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+        }
+
+        /* Thẻ chặng */
+        .stage-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: none;
+            border-top: 6px solid var(--primary);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .stage-card.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stage-title {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: var(--warning);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.6em;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Khối lý thuyết & Mẹo */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .theory-box, .tip-box {
+            padding: 20px;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .theory-box {
+            background-color: #f0f4f8;
+            border-left: 5px solid var(--primary);
+        }
+
+        .tip-box {
+            background-color: #fdf5e6;
+            border-left: 5px solid var(--warning);
+        }
+
+        .box-title {
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1em;
+        }
+
+        .theory-box .box-title { color: var(--primary-dark); }
+        .tip-box .box-title { color: #d35400; }
+
+        .theory-box ul, .tip-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .theory-box li, .tip-box li { margin-bottom: 8px; }
+
+        /* Quy trình các bước */
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .step-num {
+            background: var(--primary);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(74, 144, 226, 0.4);
+        }
+
+        .step-text {
+            font-size: 0.95em;
+            color: #34495e;
+        }
+
+        /* Khối thực hành */
+        .practice-box {
+            background-color: #f8fcf9;
+            padding: 25px;
+            border: 2px solid var(--success);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .question-title {
+            font-weight: 800;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: var(--success);
+            text-align: center;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-group {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        /* Trạng thái ẩn/hiện câu hỏi tuần tự */
+        .hidden-q {
+            display: none !important;
+        }
+        .active-q {
+            animation: slideDown 0.4s ease-out forwards;
+            border-color: #bdc3c7;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group.correct {
+            border-color: var(--success);
+            background-color: #eafaf1;
+        }
+
+        .input-group.wrong {
+            border-color: var(--danger);
+            background-color: #fdedec;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .input-group label {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #34495e;
+            flex-grow: 1;
+        }
+
+        input.num-input {
+            padding: 10px 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 18px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            width: 120px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input.num-input:focus { border-color: var(--primary); }
+        
+        input.num-input:disabled {
+            background-color: transparent;
+            color: var(--success);
+            border-color: transparent;
+            font-size: 20px;
+        }
+
+        .btn-check {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 800;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-check:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(74, 144, 226, 0.4);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-weight: 800;
+            text-align: center;
+            font-size: 1.1em;
+            min-height: 28px;
+        }
+
+        .msg-success { color: var(--success); }
+        .msg-error { color: var(--danger); }
+
+        .next-btn {
+            display: none;
+            margin-top: 20px;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .stage-title { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .badge { align-self: flex-start; }
+            .progress-container { flex-wrap: wrap; }
+            .progress-step { min-width: 45%; margin-bottom: 10px; }
+            .input-group label { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🚀 Chinh Phục Số Thập Phân</h1>
+        <p class="intro">Áp dụng mẹo siêu tốc để vượt qua 4 chặng thử thách nhé!</p>
+    </div>
+
+    <!-- Thanh tiến trình -->
+    <div class="progress-container">
+        <div class="progress-step active" id="prog-1">Chặng 1: Cộng Trừ</div>
+        <div class="progress-step" id="prog-2">Chặng 2: Nhân Chia</div>
+        <div class="progress-step" id="prog-3">Chặng 3: Tính Nhanh</div>
+        <div class="progress-step" id="prog-4">Chặng 4: Dấu Ngoặc</div>
+    </div>
+
+    <!-- CHẶNG 1 -->
+    <div class="stage-card active" id="stage-1">
+        <h2 class="stage-title">Chặng 1: Cộng & Trừ Số Thập Phân <span class="badge">Nhiệm vụ 1</span></h2>
+        
+        <div class="info-grid">
+            <div class="theory-box">
+                <div class="box-title">📖 Sách Giáo Khoa</div>
+                <ul>
+                    <li><strong>Cùng dấu:</strong> Cộng hai giá trị tuyệt đối, giữ dấu chung.</li>
+                    <li><strong>Khác dấu:</strong> Lấy số lớn trừ số bé, đặt dấu số lớn hơn.</li>
+                    <li><strong>Trừ:</strong> Chuyển thành cộng với số đối của nó.</li>
+                </ul>
+            </div>
+            <div class="tip-box">
+                <div class="box-title">💡 Mẹo: Ví tiền & Khoản nợ</div>
+                <p>Hãy tưởng tượng:</p>
+                <ul>
+                    <li><strong>Số Dương (+):</strong> Là tiền đang có trong ví.</li>
+                    <li><strong>Số Âm (-):</strong> Là khoản tiền đang đi mượn (nợ).</li>
+                </ul>
+                <p><em>VD: (-3,5) + (-1,5) ➔ Nợ 3,5k rồi nợ thêm 1,5k ➔ Tổng nợ là 5,0k ➔ Đáp án: -5,0</em></p>
+                <p><em>VD: 6,5 - (-3,5) ➔ Đang có 6,5k, lại được "trừ nợ" (xoá nợ) 3,5k ➔ Nghĩa là được thêm tiền ➔ 6,5 + 3,5 = 10,0</em></p>
+            </div>
+        </div>
+
+        <div class="practice-box">
+            <div class="question-title">🎯 Giải mã từng câu hỏi để qua màn <br><span style="font-size: 0.8em; color: #7f8c8d; font-weight: normal;">(Hãy dùng dấu phẩy "," cho số thập phân nhé!)</span></div>
+            <div class="question-list">
+                <div class="input-group active-q" id="wrap1_1">
+                    <label>1) 5,6 + 2,4 =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q1_1" onkeypress="handleEnter(event, 1)">
+                </div>
+                <div class="input-group hidden-q" id="wrap1_2">
+                    <label>2) (-3,5) + (-1,5) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q1_2" onkeypress="handleEnter(event, 1)">
+                </div>
+                <div class="input-group hidden-q" id="wrap1_3">
+                    <label>3) 7,2 + (-9,5) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q1_3" onkeypress="handleEnter(event, 1)">
+                </div>
+                <div class="input-group hidden-q" id="wrap1_4">
+                    <label>4) (-4,8) - 2,2 =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q1_4" onkeypress="handleEnter(event, 1)">
+                </div>
+                <div class="input-group hidden-q" id="wrap1_5">
+                    <label>5) 6,5 - (-3,5) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q1_5" onkeypress="handleEnter(event, 1)">
+                </div>
+            </div>
+            <button class="btn-check" id="btn-check-1" onclick="checkCurrent(1)">Kiểm tra Đáp án</button>
+            <div id="fb-1" class="feedback"></div>
+            <button id="next-1" class="next-btn" onclick="nextStage(1)">Tuyệt vời! Tiến vào Chặng 2 ➔</button>
+        </div>
+    </div>
+
+    <!-- CHẶNG 2 -->
+    <div class="stage-card" id="stage-2">
+        <h2 class="stage-title">Chặng 2: Nhân & Chia Số Thập Phân <span class="badge">Nhiệm vụ 2</span></h2>
+        
+        <div class="info-grid">
+            <div class="theory-box">
+                <div class="box-title">📖 Quy trình 3 bước</div>
+                <div class="step-list">
+                    <div class="step-item">
+                        <span class="step-num">1</span>
+                        <div class="step-text"><strong>Bỏ dấu phẩy:</strong> Tạm thời bỏ qua dấu phẩy và dấu (+/-) của hai số.</div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-num">2</span>
+                        <div class="step-text"><strong>Tính toán:</strong> Thực hiện nhân (hoặc chia) giống như 2 số tự nhiên (số nguyên).</div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-num">3</span>
+                        <div class="step-text"><strong>Đếm & Đặt phẩy:</strong> Đếm tổng các chữ số phần thập phân của cả hai số ban đầu, rồi đặt dấu phẩy vào kết quả. Xét dấu: <em>Cùng dấu (+), Khác dấu (-)</em>.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box">
+                <div class="box-title">💡 Mẹo: Nhân/Chia đặc biệt</div>
+                <ul>
+                    <li>Nhân với <strong>0,5</strong> giống như <strong>Chia cho 2</strong>.<br><em>VD: (-14,2) × 0,5 = (-14,2) : 2 = -7,1</em></li>
+                    <li>Chia cho <strong>0,5</strong> giống như <strong>Nhân với 2</strong>.<br><em>VD: 7,5 : 0,5 = 7,5 × 2 = 15</em></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="practice-box">
+            <div class="question-title">🎯 Vượt qua từng phép tính Nhân & Chia (Cẩn thận dấu nhé!)</div>
+            <div class="question-list">
+                <div class="input-group active-q" id="wrap2_1">
+                    <label>1) (-2,5) × 4 =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q2_1" onkeypress="handleEnter(event, 2)">
+                </div>
+                <div class="input-group hidden-q" id="wrap2_2">
+                    <label>2) (-1,2) × (-5) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q2_2" onkeypress="handleEnter(event, 2)">
+                </div>
+                <div class="input-group hidden-q" id="wrap2_3">
+                    <label>3) 7,5 : (-2,5) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q2_3" onkeypress="handleEnter(event, 2)">
+                </div>
+                <div class="input-group hidden-q" id="wrap2_4">
+                    <label>4) (-10,8) : (-3,6) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q2_4" onkeypress="handleEnter(event, 2)">
+                </div>
+                <div class="input-group hidden-q" id="wrap2_5">
+                    <label>5) 0,5 × (-14,2) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q2_5" onkeypress="handleEnter(event, 2)">
+                </div>
+            </div>
+            <button class="btn-check" id="btn-check-2" onclick="checkCurrent(2)">Kiểm tra Đáp án</button>
+            <div id="fb-2" class="feedback"></div>
+            <button id="next-2" class="next-btn" onclick="nextStage(2)">Quá đỉnh! Tới Chặng 3 nào ➔</button>
+        </div>
+    </div>
+
+    <!-- CHẶNG 3 -->
+    <div class="stage-card" id="stage-3">
+        <h2 class="stage-title">Chặng 3: Tính Chất Các Phép Tính <span class="badge">Nhiệm vụ 3</span></h2>
+        
+        <div class="info-grid">
+            <div class="theory-box">
+                <div class="box-title">📖 Sách Giáo Khoa</div>
+                <p>Số thập phân có tính Giao hoán, Kết hợp và Phân phối đối với phép cộng:</p>
+                <p><strong>a × b + a × c = a × (b + c)</strong></p>
+            </div>
+            <div class="tip-box">
+                <div class="box-title">💡 Mẹo: Cặp đôi hoàn hảo</div>
+                <p>Hãy tinh mắt tìm và nhóm các cặp số sinh ra số chẵn tròn chục/trăm:</p>
+                <ul>
+                    <li><strong>2,5</strong> chơi với <strong>4</strong> ➔ (Bằng 10)</li>
+                    <li><strong>0,25</strong> chơi với <strong>4</strong> ➔ (Bằng 1)</li>
+                    <li><strong>12,5</strong> chơi với <strong>8</strong> ➔ (Bằng 100)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="practice-box">
+            <div class="question-title">🎯 Giải từng câu để luyện Tính Nhanh bằng mắt</div>
+            <div class="question-list">
+                <div class="input-group active-q" id="wrap3_1">
+                    <label>1) 2,5 × (-7,8) × 4 =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q3_1" onkeypress="handleEnter(event, 3)">
+                </div>
+                <div class="input-group hidden-q" id="wrap3_2">
+                    <label>2) (-0,2) × 14,5 × (-5) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q3_2" onkeypress="handleEnter(event, 3)">
+                </div>
+                <div class="input-group hidden-q" id="wrap3_3">
+                    <label>3) 3,4 × 1,5 + 3,4 × 8,5 =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q3_3" onkeypress="handleEnter(event, 3)">
+                </div>
+                <div class="input-group hidden-q" id="wrap3_4">
+                    <label>4) 12,5 × (-5,6) × 8 =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q3_4" onkeypress="handleEnter(event, 3)">
+                </div>
+                <div class="input-group hidden-q" id="wrap3_5">
+                    <label>5) (-0,25) × 3,14 × (-40) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q3_5" onkeypress="handleEnter(event, 3)">
+                </div>
+            </div>
+            <button class="btn-check" id="btn-check-3" onclick="checkCurrent(3)">Kiểm tra Đáp án</button>
+            <div id="fb-3" class="feedback"></div>
+            <button id="next-3" class="next-btn" onclick="nextStage(3)">Tiến vào Chặng Cuối ➔</button>
+        </div>
+    </div>
+
+    <!-- CHẶNG 4 -->
+    <div class="stage-card" id="stage-4">
+        <h2 class="stage-title">Chặng 4: Quy Tắc Dấu Ngoặc <span class="badge" style="background: var(--danger);">Trùm Cuối</span></h2>
+        
+        <div class="info-grid">
+            <div class="theory-box">
+                <div class="box-title">📖 Sách Giáo Khoa</div>
+                <ul>
+                    <li>Trước ngoặc là dấu <strong>"+"</strong>: Giữ nguyên dấu các số bên trong.</li>
+                    <li>Trước ngoặc là dấu <strong>"-"</strong>: Đổi dấu toàn bộ các số bên trong (+ thành -, - thành +).</li>
+                </ul>
+            </div>
+            <div class="tip-box">
+                <div class="box-title">💡 Mẹo: Người Gác Cổng</div>
+                <p>Khi muốn "mở cổng" (bỏ ngoặc):</p>
+                <ul>
+                    <li>Thấy <strong>bác bảo vệ dấu Cộng (+)</strong>: Bác rất hiền, ai mặc áo (dấu) nào cứ giữ nguyên mà đi ra.</li>
+                    <li>Thấy <strong>bác bảo vệ dấu Trừ (-)</strong>: Bác rất khó tính! Mọi người đi ra <strong>phải thay áo đổi màu (Đổi dấu)</strong> hết!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="practice-box">
+            <div class="question-title">🎯 Thử thách Trùm Cuối: Bỏ ngoặc rồi tính!</div>
+            <div class="question-list">
+                <div class="input-group active-q" id="wrap4_1">
+                    <label>1) 12,5 - (2,5 + 4,1) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q4_1" onkeypress="handleEnter(event, 4)">
+                </div>
+                <div class="input-group hidden-q" id="wrap4_2">
+                    <label>2) 8,2 + (5,3 - 8,2) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q4_2" onkeypress="handleEnter(event, 4)">
+                </div>
+                <div class="input-group hidden-q" id="wrap4_3">
+                    <label>3) (-4,5) - (3,5 - 2,0) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q4_3" onkeypress="handleEnter(event, 4)">
+                </div>
+                <div class="input-group hidden-q" id="wrap4_4">
+                    <label>4) 15,6 - (-4,4 + 5,6) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q4_4" onkeypress="handleEnter(event, 4)">
+                </div>
+                <div class="input-group hidden-q" id="wrap4_5">
+                    <label>5) (7,8 - 3,2) - (7,8 + 1,8) =</label>
+                    <input type="text" inputmode="decimal" class="num-input" id="q4_5" onkeypress="handleEnter(event, 4)">
+                </div>
+            </div>
+            <button class="btn-check" id="btn-check-4" onclick="checkCurrent(4)">Kiểm tra Đáp án</button>
+            <div id="fb-4" class="feedback"></div>
+            <button id="next-4" class="next-btn" onclick="finishGame()">🏆 Hoàn thành khóa huấn luyện!</button>
+        </div>
+    </div>
+
+    <!-- KẾT THÚC -->
+    <div class="stage-card" id="stage-5" style="text-align: center; padding: 60px 20px;">
+        <h1 style="font-size: 5em; margin-bottom: 10px;">🏆🎓🎉</h1>
+        <h2 style="color: var(--success); font-size: 2.5em; margin-bottom: 10px;">Chúc mừng em!</h2>
+        <p style="font-size: 1.3em; color: var(--text-main);">Em đã xuất sắc vượt qua 4 chặng, giải mã thành công 20 phép tính khó nhằn!</p>
+        <p style="font-size: 1.2em; color: var(--primary-dark); font-weight: 800; margin-top: 20px;">Bây giờ, không bài Toán số thập phân nào có thể làm khó em nữa!</p>
+    </div>
+
+</div>
+
+<script>
+    // Đáp án của tất cả các chặng (hệ thống xử lý dấu chấm '.' trong tính toán nội bộ)
+    const correctAnswers = {
+        1: [8, -5, -2.3, -7, 10],
+        2: [-10, 6, -3, 3, -7.1],
+        3: [-78, 14.5, 34, -560, 31.4],
+        4: [5.9, 5.3, -6.0, 14.4, -5.0]
+    };
+
+    // Theo dõi câu hỏi hiện tại đang làm của mỗi chặng (từ 1 đến 5)
+    const currentProgress = { 1: 1, 2: 1, 3: 1, 4: 1 };
+
+    // Hàm ấn Enter để nộp bài
+    function handleEnter(event, stageNum) {
+        if (event.key === 'Enter') {
+            checkCurrent(stageNum);
+        }
+    }
+
+    // Hàm kiểm tra đáp án của CÂU HIỆN TẠI
+    function checkCurrent(stageNum) {
+        let qNum = currentProgress[stageNum];
+        let inputId = 'q' + stageNum + '_' + qNum;
+        let wrapId = 'wrap' + stageNum + '_' + qNum;
+        
+        let inputEl = document.getElementById(inputId);
+        let wrapEl = document.getElementById(wrapId);
+        let feedbackEl = document.getElementById('fb-' + stageNum);
+
+        // Lấy giá trị, thay thế dấu phẩy bằng dấu chấm để javascript hiểu được số thập phân
+        let rawValue = inputEl.value.trim().replace(',', '.');
+        let val = parseFloat(rawValue);
+        let expected = correctAnswers[stageNum][qNum - 1];
+
+        // Xóa các thông báo/hiệu ứng cũ
+        wrapEl.classList.remove('wrong', 'correct');
+
+        if (isNaN(val)) {
+            feedbackEl.innerHTML = '<span class="msg-error">⚠️ Em chưa nhập đáp án hoặc nhập sai định dạng kìa!</span>';
+            wrapEl.classList.add('wrong');
+            return;
+        }
+
+        // So sánh với đáp án (có cho phép sai số nhỏ của máy tính)
+        if (Math.abs(val - expected) < 0.001) {
+            // ĐÚNG
+            wrapEl.classList.add('correct');
+            inputEl.disabled = true; // Khóa ô nhập liệu lại
+
+            if (qNum < 5) {
+                // Chuyển sang câu tiếp theo
+                feedbackEl.innerHTML = '✨ <span class="msg-success">Chính xác! Cùng giải mã câu tiếp theo nhé!</span>';
+                currentProgress[stageNum]++;
+                
+                let nextWrapId = 'wrap' + stageNum + '_' + currentProgress[stageNum];
+                let nextWrapEl = document.getElementById(nextWrapId);
+                let nextInputEl = document.getElementById('q' + stageNum + '_' + currentProgress[stageNum]);
+                
+                nextWrapEl.classList.remove('hidden-q');
+                nextWrapEl.classList.add('active-q');
+                
+                // Tự động focus vào ô của câu mới để học sinh gõ được luôn
+                setTimeout(() => {
+                    nextInputEl.focus();
+                }, 100);
+
+            } else {
+                // Đã xong 5 câu của chặng
+                feedbackEl.innerHTML = '🎉 <span class="msg-success">Tuyệt đỉnh! Em đã phá đảo toàn bộ 5 câu!</span>';
+                document.getElementById('btn-check-' + stageNum).style.display = 'none';
+                document.getElementById('next-' + stageNum).style.display = 'block';
+            }
+        } else {
+            // SAI
+            wrapEl.classList.add('wrong');
+            feedbackEl.innerHTML = '<span class="msg-error">❌ Chưa đúng rồi. Em hãy đọc lại Mẹo và tính nhẩm cẩn thận nhé!</span>';
+        }
+    }
+
+    // Hàm chuyển chặng
+    function nextStage(current) {
+        document.getElementById('stage-' + current).classList.remove('active');
+        document.getElementById('stage-' + (current + 1)).classList.add('active');
+        document.getElementById('prog-' + current).classList.remove('active');
+        document.getElementById('prog-' + current).classList.add('completed');
+        document.getElementById('prog-' + (current + 1)).classList.add('active');
+        
+        // Tự động focus vào câu 1 của chặng mới
+        setTimeout(() => {
+            document.getElementById('q' + (current + 1) + '_1').focus();
+        }, 300);
+    }
+
+    // Hàm kết thúc bài
+    function finishGame() {
+        document.getElementById('stage-4').classList.remove('active');
+        document.getElementById('stage-5').classList.add('active');
+        document.getElementById('prog-4').classList.remove('active');
+        document.getElementById('prog-4').classList.add('completed');
+    }
+</script>
+</body>
+</html>
